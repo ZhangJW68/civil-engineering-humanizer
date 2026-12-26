@@ -12,8 +12,7 @@ venv/
 dist/
 build/
 
-# Local skill installs and editor or OS files
-.qoder/
+# Local editor or OS files
 .idea/
 .vscode/
 .DS_Store
