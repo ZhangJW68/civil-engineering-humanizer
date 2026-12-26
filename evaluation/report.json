@@ -1,0 +1,1296 @@
+{
+  "tool": "evaluate_examples",
+  "version": "1.0.0",
+  "evaluated_on": "2026-12-26",
+  "method": "Heuristic linter counts on paired illustrative Before/After texts. Not an AI-detector score, not a controlled human evaluation, and not a measure of writing quality.",
+  "skill": "civil-engineering-humanizer",
+  "rules_version": "1.0.0",
+  "rules_updated": "2026-12-26",
+  "languages": {
+    "zh": {
+      "cases": 11,
+      "before": {
+        "errors": 1,
+        "warnings": 82,
+        "infos": 18,
+        "total_findings": 101,
+        "error_plus_warning": 83,
+        "flags_per_1000_units": 47.21,
+        "findings_per_1000_units": 57.45,
+        "units": 1758,
+        "mean_sentence_length": 32.657,
+        "mean_sentence_length_cv": 0.277,
+        "mean_long_sentence_ratio": 0.026,
+        "mean_bullet_ratio": 0.0,
+        "mean_transitions_per_1000": 24.46,
+        "mean_em_dashes_per_1000": 0.0
+      },
+      "after": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "total_findings": 0,
+        "error_plus_warning": 0,
+        "flags_per_1000_units": 0.0,
+        "findings_per_1000_units": 0.0,
+        "units": 4859,
+        "mean_sentence_length": 34.673,
+        "mean_sentence_length_cv": 0.306,
+        "mean_long_sentence_ratio": 0.0,
+        "mean_bullet_ratio": 0.0,
+        "mean_transitions_per_1000": 0.0,
+        "mean_em_dashes_per_1000": 0.206
+      },
+      "flag_rate_reduction_percent": 100.0
+    },
+    "en": {
+      "cases": 4,
+      "before": {
+        "errors": 0,
+        "warnings": 42,
+        "infos": 8,
+        "total_findings": 50,
+        "error_plus_warning": 42,
+        "flags_per_1000_units": 101.2,
+        "findings_per_1000_units": 120.48,
+        "units": 415,
+        "mean_sentence_length": 16.143,
+        "mean_sentence_length_cv": 0.255,
+        "mean_long_sentence_ratio": 0.0,
+        "mean_bullet_ratio": 0.0,
+        "mean_transitions_per_1000": 26.506,
+        "mean_em_dashes_per_1000": 0.0
+      },
+      "after": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "total_findings": 0,
+        "error_plus_warning": 0,
+        "flags_per_1000_units": 0.0,
+        "findings_per_1000_units": 0.0,
+        "units": 982,
+        "mean_sentence_length": 18.777,
+        "mean_sentence_length_cv": 0.371,
+        "mean_long_sentence_ratio": 0.0,
+        "mean_bullet_ratio": 0.0,
+        "mean_transitions_per_1000": 0.0,
+        "mean_em_dashes_per_1000": 0.0
+      },
+      "flag_rate_reduction_percent": 100.0
+    }
+  },
+  "cases": [
+    {
+      "id": "zh-01",
+      "language": "zh",
+      "before": {
+        "summary": {
+          "errors": 0,
+          "warnings": 10,
+          "infos": 2,
+          "total": 12,
+          "by_category": {
+            "content": 1,
+            "inflated": 1,
+            "structure": 1,
+            "template": 5,
+            "vague": 4
+          }
+        },
+        "metrics": {
+          "characters": 168,
+          "cjk_characters": 150,
+          "words": 0,
+          "sentences": 5,
+          "sentence_length_mean": 30.0,
+          "sentence_length_std": 6.066,
+          "sentence_length_cv": 0.202,
+          "long_sentence_count": 0,
+          "long_sentence_ratio": 0.0,
+          "paragraphs": 1,
+          "bullets": 0,
+          "bullet_ratio": 0.0,
+          "bold_lead_bullet_ratio": 0.0,
+          "em_dashes": 0,
+          "em_dashes_per_1000": 0.0,
+          "transitions": 5,
+          "transitions_per_1000": 29.762
+        },
+        "units": 168
+      },
+      "after": {
+        "summary": {
+          "errors": 0,
+          "warnings": 0,
+          "infos": 0,
+          "total": 0,
+          "by_category": {}
+        },
+        "metrics": {
+          "characters": 418,
+          "cjk_characters": 360,
+          "words": 6,
+          "sentences": 10,
+          "sentence_length_mean": 36.6,
+          "sentence_length_std": 13.321,
+          "sentence_length_cv": 0.364,
+          "long_sentence_count": 0,
+          "long_sentence_ratio": 0.0,
+          "paragraphs": 3,
+          "bullets": 0,
+          "bullet_ratio": 0.0,
+          "bold_lead_bullet_ratio": 0.0,
+          "em_dashes": 0,
+          "em_dashes_per_1000": 0.0,
+          "transitions": 0,
+          "transitions_per_1000": 0.0
+        },
+        "units": 418
+      },
+      "before_rule_ids": [
+        "structure.transition_overload",
+        "zh.template.era",
+        "content.no_quantitative_anchor",
+        "zh.template.rapid_development",
+        "zh.template.play_role",
+        "zh.vague.wide_factors",
+        "zh.vague.measures",
+        "zh.vague.monitor_advice",
+        "zh.vague.ensure",
+        "zh.inflated.empty_effect",
+        "zh.template.summary",
+        "zh.template.value"
+      ],
+      "after_rule_ids": []
+    },
+    {
+      "id": "zh-02",
+      "language": "zh",
+      "before": {
+        "summary": {
+          "errors": 0,
+          "warnings": 10,
+          "infos": 2,
+          "total": 12,
+          "by_category": {
+            "content": 1,
+            "structure": 1,
+            "template": 5,
+            "vague": 5
+          }
+        },
+        "metrics": {
+          "characters": 143,
+          "cjk_characters": 129,
+          "words": 0,
+          "sentences": 5,
+          "sentence_length_mean": 25.8,
+          "sentence_length_std": 6.21,
+          "sentence_length_cv": 0.241,
+          "long_sentence_count": 0,
+          "long_sentence_ratio": 0.0,
+          "paragraphs": 1,
+          "bullets": 0,
+          "bullet_ratio": 0.0,
+          "bold_lead_bullet_ratio": 0.0,
+          "em_dashes": 0,
+          "em_dashes_per_1000": 0.0,
+          "transitions": 1,
+          "transitions_per_1000": 6.993
+        },
+        "units": 143
+      },
+      "after": {
+        "summary": {
+          "errors": 0,
+          "warnings": 0,
+          "infos": 0,
+          "total": 0,
+          "by_category": {}
+        },
+        "metrics": {
+          "characters": 408,
+          "cjk_characters": 286,
+          "words": 27,
+          "sentences": 10,
+          "sentence_length_mean": 31.3,
+          "sentence_length_std": 9.253,
+          "sentence_length_cv": 0.296,
+          "long_sentence_count": 0,
+          "long_sentence_ratio": 0.0,
+          "paragraphs": 3,
+          "bullets": 0,
+          "bullet_ratio": 0.0,
+          "bold_lead_bullet_ratio": 0.0,
+          "em_dashes": 0,
+          "em_dashes_per_1000": 0.0,
+          "transitions": 0,
+          "transitions_per_1000": 0.0
+        },
+        "units": 408
+      },
+      "before_rule_ids": [
+        "structure.transition_overload",
+        "zh.template.era",
+        "content.no_quantitative_anchor",
+        "zh.template.play_role",
+        "zh.vague.comply",
+        "zh.vague.wide_factors",
+        "zh.vague.monitor_advice",
+        "zh.vague.measures",
+        "zh.vague.ensure",
+        "zh.template.summary",
+        "zh.template.foundation",
+        "zh.template.value"
+      ],
+      "after_rule_ids": []
+    },
+    {
+      "id": "zh-03",
+      "language": "zh",
+      "before": {
+        "summary": {
+          "errors": 0,
+          "warnings": 7,
+          "infos": 2,
+          "total": 9,
+          "by_category": {
+            "content": 1,
+            "inflated": 1,
+            "structure": 2,
+            "template": 3,
+            "vague": 2
+          }
+        },
+        "metrics": {
+          "characters": 106,
+          "cjk_characters": 94,
+          "words": 0,
+          "sentences": 5,
+          "sentence_length_mean": 18.8,
+          "sentence_length_std": 3.25,
+          "sentence_length_cv": 0.173,
+          "long_sentence_count": 0,
+          "long_sentence_ratio": 0.0,
+          "paragraphs": 1,
+          "bullets": 0,
+          "bullet_ratio": 0.0,
+          "bold_lead_bullet_ratio": 0.0,
+          "em_dashes": 0,
+          "em_dashes_per_1000": 0.0,
+          "transitions": 4,
+          "transitions_per_1000": 37.736
+        },
+        "units": 106
+      },
+      "after": {
+        "summary": {
+          "errors": 0,
+          "warnings": 0,
+          "infos": 0,
+          "total": 0,
+          "by_category": {}
+        },
+        "metrics": {
+          "characters": 440,
+          "cjk_characters": 243,
+          "words": 57,
+          "sentences": 11,
+          "sentence_length_mean": 27.0,
+          "sentence_length_std": 10.027,
+          "sentence_length_cv": 0.371,
+          "long_sentence_count": 0,
+          "long_sentence_ratio": 0.0,
+          "paragraphs": 4,
+          "bullets": 0,
+          "bullet_ratio": 0.0,
+          "bold_lead_bullet_ratio": 0.0,
+          "em_dashes": 0,
+          "em_dashes_per_1000": 0.0,
+          "transitions": 0,
+          "transitions_per_1000": 0.0
+        },
+        "units": 440
+      },
+      "before_rule_ids": [
+        "structure.transition_overload",
+        "zh.template.rapid_development",
+        "content.no_quantitative_anchor",
+        "zh.inflated.crucial",
+        "structure.signpost_ladder",
+        "zh.vague.monitor_advice",
+        "zh.vague.ensure",
+        "zh.template.summary",
+        "zh.template.support"
+      ],
+      "after_rule_ids": []
+    },
+    {
+      "id": "zh-04",
+      "language": "zh",
+      "before": {
+        "summary": {
+          "errors": 0,
+          "warnings": 7,
+          "infos": 2,
+          "total": 9,
+          "by_category": {
+            "content": 1,
+            "inflated": 1,
+            "structure": 1,
+            "template": 2,
+            "vague": 4
+          }
+        },
+        "metrics": {
+          "characters": 171,
+          "cjk_characters": 148,
+          "words": 0,
+          "sentences": 5,
+          "sentence_length_mean": 29.6,
+          "sentence_length_std": 12.468,
+          "sentence_length_cv": 0.421,
+          "long_sentence_count": 0,
+          "long_sentence_ratio": 0.0,
+          "paragraphs": 1,
+          "bullets": 0,
+          "bullet_ratio": 0.0,
+          "bold_lead_bullet_ratio": 0.0,
+          "em_dashes": 0,
+          "em_dashes_per_1000": 0.0,
+          "transitions": 5,
+          "transitions_per_1000": 29.24
+        },
+        "units": 171
+      },
+      "after": {
+        "summary": {
+          "errors": 0,
+          "warnings": 0,
+          "infos": 0,
+          "total": 0,
+          "by_category": {}
+        },
+        "metrics": {
+          "characters": 487,
+          "cjk_characters": 378,
+          "words": 26,
+          "sentences": 12,
+          "sentence_length_mean": 33.583,
+          "sentence_length_std": 10.981,
+          "sentence_length_cv": 0.327,
+          "long_sentence_count": 0,
+          "long_sentence_ratio": 0.0,
+          "paragraphs": 3,
+          "bullets": 0,
+          "bullet_ratio": 0.0,
+          "bold_lead_bullet_ratio": 0.0,
+          "em_dashes": 0,
+          "em_dashes_per_1000": 0.0,
+          "transitions": 0,
+          "transitions_per_1000": 0.0
+        },
+        "units": 487
+      },
+      "before_rule_ids": [
+        "structure.transition_overload",
+        "zh.template.recent_years",
+        "content.no_quantitative_anchor",
+        "zh.vague.wide_factors",
+        "zh.vague.management",
+        "zh.vague.measures",
+        "zh.vague.ensure",
+        "zh.template.summary",
+        "zh.inflated.empty_effect"
+      ],
+      "after_rule_ids": []
+    },
+    {
+      "id": "zh-05",
+      "language": "zh",
+      "before": {
+        "summary": {
+          "errors": 0,
+          "warnings": 8,
+          "infos": 2,
+          "total": 10,
+          "by_category": {
+            "content": 1,
+            "inflated": 1,
+            "structure": 1,
+            "template": 3,
+            "vague": 4
+          }
+        },
+        "metrics": {
+          "characters": 143,
+          "cjk_characters": 126,
+          "words": 0,
+          "sentences": 4,
+          "sentence_length_mean": 31.5,
+          "sentence_length_std": 2.958,
+          "sentence_length_cv": 0.094,
+          "long_sentence_count": 0,
+          "long_sentence_ratio": 0.0,
+          "paragraphs": 1,
+          "bullets": 0,
+          "bullet_ratio": 0.0,
+          "bold_lead_bullet_ratio": 0.0,
+          "em_dashes": 0,
+          "em_dashes_per_1000": 0.0,
+          "transitions": 4,
+          "transitions_per_1000": 27.972
+        },
+        "units": 143
+      },
+      "after": {
+        "summary": {
+          "errors": 0,
+          "warnings": 0,
+          "infos": 0,
+          "total": 0,
+          "by_category": {}
+        },
+        "metrics": {
+          "characters": 526,
+          "cjk_characters": 390,
+          "words": 45,
+          "sentences": 13,
+          "sentence_length_mean": 33.385,
+          "sentence_length_std": 9.779,
+          "sentence_length_cv": 0.293,
+          "long_sentence_count": 0,
+          "long_sentence_ratio": 0.0,
+          "paragraphs": 5,
+          "bullets": 0,
+          "bullet_ratio": 0.0,
+          "bold_lead_bullet_ratio": 0.0,
+          "em_dashes": 1,
+          "em_dashes_per_1000": 1.901,
+          "transitions": 0,
+          "transitions_per_1000": 0.0
+        },
+        "units": 526
+      },
+      "before_rule_ids": [
+        "structure.transition_overload",
+        "zh.template.recent_years",
+        "content.no_quantitative_anchor",
+        "zh.inflated.crucial",
+        "zh.vague.wide_factors",
+        "zh.template.summary",
+        "zh.vague.monitor_advice",
+        "zh.vague.measures",
+        "zh.vague.ensure",
+        "zh.template.support"
+      ],
+      "after_rule_ids": []
+    },
+    {
+      "id": "zh-06",
+      "language": "zh",
+      "before": {
+        "summary": {
+          "errors": 0,
+          "warnings": 6,
+          "infos": 2,
+          "total": 8,
+          "by_category": {
+            "content": 1,
+            "structure": 1,
+            "template": 4,
+            "vague": 2
+          }
+        },
+        "metrics": {
+          "characters": 133,
+          "cjk_characters": 120,
+          "words": 0,
+          "sentences": 4,
+          "sentence_length_mean": 30.0,
+          "sentence_length_std": 9.695,
+          "sentence_length_cv": 0.323,
+          "long_sentence_count": 0,
+          "long_sentence_ratio": 0.0,
+          "paragraphs": 1,
+          "bullets": 0,
+          "bullet_ratio": 0.0,
+          "bold_lead_bullet_ratio": 0.0,
+          "em_dashes": 0,
+          "em_dashes_per_1000": 0.0,
+          "transitions": 4,
+          "transitions_per_1000": 30.075
+        },
+        "units": 133
+      },
+      "after": {
+        "summary": {
+          "errors": 0,
+          "warnings": 0,
+          "infos": 0,
+          "total": 0,
+          "by_category": {}
+        },
+        "metrics": {
+          "characters": 571,
+          "cjk_characters": 347,
+          "words": 68,
+          "sentences": 12,
+          "sentence_length_mean": 34.417,
+          "sentence_length_std": 9.844,
+          "sentence_length_cv": 0.286,
+          "long_sentence_count": 0,
+          "long_sentence_ratio": 0.0,
+          "paragraphs": 4,
+          "bullets": 0,
+          "bullet_ratio": 0.0,
+          "bold_lead_bullet_ratio": 0.0,
+          "em_dashes": 0,
+          "em_dashes_per_1000": 0.0,
+          "transitions": 0,
+          "transitions_per_1000": 0.0
+        },
+        "units": 571
+      },
+      "before_rule_ids": [
+        "structure.transition_overload",
+        "zh.template.rapid_development",
+        "content.no_quantitative_anchor",
+        "zh.template.play_role",
+        "zh.vague.monitor_advice",
+        "zh.vague.ensure",
+        "zh.template.summary",
+        "zh.template.support"
+      ],
+      "after_rule_ids": []
+    },
+    {
+      "id": "zh-07",
+      "language": "zh",
+      "before": {
+        "summary": {
+          "errors": 1,
+          "warnings": 10,
+          "infos": 3,
+          "total": 14,
+          "by_category": {
+            "content": 1,
+            "inflated": 2,
+            "structure": 2,
+            "syntax": 1,
+            "template": 3,
+            "terminology": 1,
+            "vague": 4
+          }
+        },
+        "metrics": {
+          "characters": 137,
+          "cjk_characters": 120,
+          "words": 0,
+          "sentences": 3,
+          "sentence_length_mean": 40.0,
+          "sentence_length_std": 14.989,
+          "sentence_length_cv": 0.375,
+          "long_sentence_count": 1,
+          "long_sentence_ratio": 0.333,
+          "paragraphs": 1,
+          "bullets": 0,
+          "bullet_ratio": 0.0,
+          "bold_lead_bullet_ratio": 0.0,
+          "em_dashes": 0,
+          "em_dashes_per_1000": 0.0,
+          "transitions": 4,
+          "transitions_per_1000": 29.197
+        },
+        "units": 137
+      },
+      "after": {
+        "summary": {
+          "errors": 0,
+          "warnings": 0,
+          "infos": 0,
+          "total": 0,
+          "by_category": {}
+        },
+        "metrics": {
+          "characters": 414,
+          "cjk_characters": 313,
+          "words": 33,
+          "sentences": 9,
+          "sentence_length_mean": 38.444,
+          "sentence_length_std": 11.5,
+          "sentence_length_cv": 0.299,
+          "long_sentence_count": 0,
+          "long_sentence_ratio": 0.0,
+          "paragraphs": 3,
+          "bullets": 0,
+          "bullet_ratio": 0.0,
+          "bold_lead_bullet_ratio": 0.0,
+          "em_dashes": 0,
+          "em_dashes_per_1000": 0.0,
+          "transitions": 0,
+          "transitions_per_1000": 0.0
+        },
+        "units": 414
+      },
+      "before_rule_ids": [
+        "structure.transition_overload",
+        "zh.template.era",
+        "content.no_quantitative_anchor",
+        "zh.inflated.crucial",
+        "zh.vague.wide_factors",
+        "structure.long_sentence_ratio",
+        "syntax.long_sentence",
+        "zh.term.slump",
+        "zh.vague.comply",
+        "zh.vague.measures",
+        "zh.vague.ensure",
+        "zh.template.summary",
+        "zh.inflated.empty_effect",
+        "zh.template.foundation"
+      ],
+      "after_rule_ids": []
+    },
+    {
+      "id": "zh-08",
+      "language": "zh",
+      "before": {
+        "summary": {
+          "errors": 0,
+          "warnings": 7,
+          "infos": 1,
+          "total": 8,
+          "by_category": {
+            "content": 1,
+            "inflated": 1,
+            "structure": 1,
+            "template": 5
+          }
+        },
+        "metrics": {
+          "characters": 187,
+          "cjk_characters": 168,
+          "words": 0,
+          "sentences": 5,
+          "sentence_length_mean": 33.6,
+          "sentence_length_std": 11.552,
+          "sentence_length_cv": 0.344,
+          "long_sentence_count": 0,
+          "long_sentence_ratio": 0.0,
+          "paragraphs": 1,
+          "bullets": 0,
+          "bullet_ratio": 0.0,
+          "bold_lead_bullet_ratio": 0.0,
+          "em_dashes": 0,
+          "em_dashes_per_1000": 0.0,
+          "transitions": 4,
+          "transitions_per_1000": 21.39
+        },
+        "units": 187
+      },
+      "after": {
+        "summary": {
+          "errors": 0,
+          "warnings": 0,
+          "infos": 0,
+          "total": 0,
+          "by_category": {}
+        },
+        "metrics": {
+          "characters": 406,
+          "cjk_characters": 260,
+          "words": 38,
+          "sentences": 9,
+          "sentence_length_mean": 33.0,
+          "sentence_length_std": 8.882,
+          "sentence_length_cv": 0.269,
+          "long_sentence_count": 0,
+          "long_sentence_ratio": 0.0,
+          "paragraphs": 1,
+          "bullets": 0,
+          "bullet_ratio": 0.0,
+          "bold_lead_bullet_ratio": 0.0,
+          "em_dashes": 0,
+          "em_dashes_per_1000": 0.0,
+          "transitions": 0,
+          "transitions_per_1000": 0.0
+        },
+        "units": 406
+      },
+      "before_rule_ids": [
+        "structure.transition_overload",
+        "zh.template.recent_years",
+        "content.no_quantitative_anchor",
+        "zh.template.value",
+        "zh.inflated.empty_effect",
+        "zh.template.support",
+        "zh.template.summary",
+        "zh.template.outlook"
+      ],
+      "after_rule_ids": []
+    },
+    {
+      "id": "zh-09",
+      "language": "zh",
+      "before": {
+        "summary": {
+          "errors": 0,
+          "warnings": 7,
+          "infos": 1,
+          "total": 8,
+          "by_category": {
+            "content": 1,
+            "inflated": 1,
+            "structure": 1,
+            "template": 5
+          }
+        },
+        "metrics": {
+          "characters": 185,
+          "cjk_characters": 167,
+          "words": 0,
+          "sentences": 5,
+          "sentence_length_mean": 33.4,
+          "sentence_length_std": 11.074,
+          "sentence_length_cv": 0.332,
+          "long_sentence_count": 0,
+          "long_sentence_ratio": 0.0,
+          "paragraphs": 1,
+          "bullets": 0,
+          "bullet_ratio": 0.0,
+          "bold_lead_bullet_ratio": 0.0,
+          "em_dashes": 0,
+          "em_dashes_per_1000": 0.0,
+          "transitions": 4,
+          "transitions_per_1000": 21.622
+        },
+        "units": 185
+      },
+      "after": {
+        "summary": {
+          "errors": 0,
+          "warnings": 0,
+          "infos": 0,
+          "total": 0,
+          "by_category": {}
+        },
+        "metrics": {
+          "characters": 282,
+          "cjk_characters": 255,
+          "words": 3,
+          "sentences": 8,
+          "sentence_length_mean": 32.25,
+          "sentence_length_std": 10.28,
+          "sentence_length_cv": 0.319,
+          "long_sentence_count": 0,
+          "long_sentence_ratio": 0.0,
+          "paragraphs": 1,
+          "bullets": 0,
+          "bullet_ratio": 0.0,
+          "bold_lead_bullet_ratio": 0.0,
+          "em_dashes": 0,
+          "em_dashes_per_1000": 0.0,
+          "transitions": 0,
+          "transitions_per_1000": 0.0
+        },
+        "units": 282
+      },
+      "before_rule_ids": [
+        "structure.transition_overload",
+        "zh.template.rapid_development",
+        "content.no_quantitative_anchor",
+        "zh.template.value",
+        "zh.inflated.empty_effect",
+        "zh.template.support",
+        "zh.template.summary",
+        "zh.template.outlook"
+      ],
+      "after_rule_ids": []
+    },
+    {
+      "id": "zh-10",
+      "language": "zh",
+      "before": {
+        "summary": {
+          "errors": 0,
+          "warnings": 6,
+          "infos": 1,
+          "total": 7,
+          "by_category": {
+            "content": 1,
+            "inflated": 1,
+            "structure": 1,
+            "template": 4
+          }
+        },
+        "metrics": {
+          "characters": 175,
+          "cjk_characters": 155,
+          "words": 0,
+          "sentences": 5,
+          "sentence_length_mean": 31.0,
+          "sentence_length_std": 8.649,
+          "sentence_length_cv": 0.279,
+          "long_sentence_count": 0,
+          "long_sentence_ratio": 0.0,
+          "paragraphs": 1,
+          "bullets": 0,
+          "bullet_ratio": 0.0,
+          "bold_lead_bullet_ratio": 0.0,
+          "em_dashes": 0,
+          "em_dashes_per_1000": 0.0,
+          "transitions": 4,
+          "transitions_per_1000": 22.857
+        },
+        "units": 175
+      },
+      "after": {
+        "summary": {
+          "errors": 0,
+          "warnings": 0,
+          "infos": 0,
+          "total": 0,
+          "by_category": {}
+        },
+        "metrics": {
+          "characters": 436,
+          "cjk_characters": 370,
+          "words": 9,
+          "sentences": 9,
+          "sentence_length_mean": 42.0,
+          "sentence_length_std": 10.088,
+          "sentence_length_cv": 0.24,
+          "long_sentence_count": 0,
+          "long_sentence_ratio": 0.0,
+          "paragraphs": 3,
+          "bullets": 0,
+          "bullet_ratio": 0.0,
+          "bold_lead_bullet_ratio": 0.0,
+          "em_dashes": 0,
+          "em_dashes_per_1000": 0.0,
+          "transitions": 0,
+          "transitions_per_1000": 0.0
+        },
+        "units": 436
+      },
+      "before_rule_ids": [
+        "structure.transition_overload",
+        "zh.template.rapid_development",
+        "content.no_quantitative_anchor",
+        "zh.template.value",
+        "zh.inflated.empty_effect",
+        "zh.template.summary",
+        "zh.template.outlook"
+      ],
+      "after_rule_ids": []
+    },
+    {
+      "id": "zh-11",
+      "language": "zh",
+      "before": {
+        "summary": {
+          "errors": 0,
+          "warnings": 4,
+          "infos": 0,
+          "total": 4,
+          "by_category": {
+            "structure": 1,
+            "template": 3
+          }
+        },
+        "metrics": {
+          "characters": 210,
+          "cjk_characters": 183,
+          "words": 3,
+          "sentences": 4,
+          "sentence_length_mean": 46.5,
+          "sentence_length_std": 10.062,
+          "sentence_length_cv": 0.216,
+          "long_sentence_count": 0,
+          "long_sentence_ratio": 0.0,
+          "paragraphs": 1,
+          "bullets": 0,
+          "bullet_ratio": 0.0,
+          "bold_lead_bullet_ratio": 0.0,
+          "em_dashes": 0,
+          "em_dashes_per_1000": 0.0,
+          "transitions": 4,
+          "transitions_per_1000": 19.048
+        },
+        "units": 210
+      },
+      "after": {
+        "summary": {
+          "errors": 0,
+          "warnings": 0,
+          "infos": 0,
+          "total": 0,
+          "by_category": {}
+        },
+        "metrics": {
+          "characters": 471,
+          "cjk_characters": 418,
+          "words": 8,
+          "sentences": 11,
+          "sentence_length_mean": 38.727,
+          "sentence_length_std": 12.151,
+          "sentence_length_cv": 0.314,
+          "long_sentence_count": 0,
+          "long_sentence_ratio": 0.0,
+          "paragraphs": 3,
+          "bullets": 0,
+          "bullet_ratio": 0.0,
+          "bold_lead_bullet_ratio": 0.0,
+          "em_dashes": 0,
+          "em_dashes_per_1000": 0.0,
+          "transitions": 0,
+          "transitions_per_1000": 0.0
+        },
+        "units": 471
+      },
+      "before_rule_ids": [
+        "structure.transition_overload",
+        "zh.template.value",
+        "zh.template.summary",
+        "zh.template.support"
+      ],
+      "after_rule_ids": []
+    },
+    {
+      "id": "en-01",
+      "language": "en",
+      "before": {
+        "summary": {
+          "errors": 0,
+          "warnings": 10,
+          "infos": 2,
+          "total": 12,
+          "by_category": {
+            "content": 1,
+            "structure": 1,
+            "template": 6,
+            "vague": 4
+          }
+        },
+        "metrics": {
+          "characters": 620,
+          "cjk_characters": 0,
+          "words": 105,
+          "sentences": 7,
+          "sentence_length_mean": 15.0,
+          "sentence_length_std": 4.175,
+          "sentence_length_cv": 0.278,
+          "long_sentence_count": 0,
+          "long_sentence_ratio": 0.0,
+          "paragraphs": 1,
+          "bullets": 0,
+          "bullet_ratio": 0.0,
+          "bold_lead_bullet_ratio": 0.0,
+          "em_dashes": 0,
+          "em_dashes_per_1000": 0.0,
+          "transitions": 4,
+          "transitions_per_1000": 38.095
+        },
+        "units": 105
+      },
+      "after": {
+        "summary": {
+          "errors": 0,
+          "warnings": 0,
+          "infos": 0,
+          "total": 0,
+          "by_category": {}
+        },
+        "metrics": {
+          "characters": 1395,
+          "cjk_characters": 0,
+          "words": 255,
+          "sentences": 14,
+          "sentence_length_mean": 18.214,
+          "sentence_length_std": 6.213,
+          "sentence_length_cv": 0.341,
+          "long_sentence_count": 0,
+          "long_sentence_ratio": 0.0,
+          "paragraphs": 4,
+          "bullets": 0,
+          "bullet_ratio": 0.0,
+          "bold_lead_bullet_ratio": 0.0,
+          "em_dashes": 0,
+          "em_dashes_per_1000": 0.0,
+          "transitions": 0,
+          "transitions_per_1000": 0.0
+        },
+        "units": 255
+      },
+      "before_rule_ids": [
+        "en.template.era",
+        "structure.transition_overload",
+        "content.no_quantitative_anchor",
+        "en.template.pivotal_role",
+        "en.template.recent_attention",
+        "en.template.worth_noting",
+        "en.vague.factors",
+        "en.vague.measures",
+        "en.vague.ensure",
+        "en.vague.comply",
+        "en.template.conclusion_start",
+        "en.template.holistic"
+      ],
+      "after_rule_ids": []
+    },
+    {
+      "id": "en-02",
+      "language": "en",
+      "before": {
+        "summary": {
+          "errors": 0,
+          "warnings": 10,
+          "infos": 3,
+          "total": 13,
+          "by_category": {
+            "content": 1,
+            "inflated": 2,
+            "structure": 1,
+            "template": 4,
+            "terminology": 2,
+            "vague": 3
+          }
+        },
+        "metrics": {
+          "characters": 601,
+          "cjk_characters": 0,
+          "words": 104,
+          "sentences": 7,
+          "sentence_length_mean": 14.857,
+          "sentence_length_std": 3.044,
+          "sentence_length_cv": 0.205,
+          "long_sentence_count": 0,
+          "long_sentence_ratio": 0.0,
+          "paragraphs": 1,
+          "bullets": 0,
+          "bullet_ratio": 0.0,
+          "bold_lead_bullet_ratio": 0.0,
+          "em_dashes": 0,
+          "em_dashes_per_1000": 0.0,
+          "transitions": 2,
+          "transitions_per_1000": 19.231
+        },
+        "units": 104
+      },
+      "after": {
+        "summary": {
+          "errors": 0,
+          "warnings": 0,
+          "infos": 0,
+          "total": 0,
+          "by_category": {}
+        },
+        "metrics": {
+          "characters": 1303,
+          "cjk_characters": 0,
+          "words": 260,
+          "sentences": 14,
+          "sentence_length_mean": 18.571,
+          "sentence_length_std": 6.5,
+          "sentence_length_cv": 0.35,
+          "long_sentence_count": 0,
+          "long_sentence_ratio": 0.0,
+          "paragraphs": 5,
+          "bullets": 0,
+          "bullet_ratio": 0.0,
+          "bold_lead_bullet_ratio": 0.0,
+          "em_dashes": 0,
+          "em_dashes_per_1000": 0.0,
+          "transitions": 0,
+          "transitions_per_1000": 0.0
+        },
+        "units": 260
+      },
+      "before_rule_ids": [
+        "en.template.rapid_development",
+        "structure.transition_overload",
+        "content.no_quantitative_anchor",
+        "en.vague.important_phrase",
+        "en.template.important_note",
+        "en.vague.factors",
+        "en.vague.comply",
+        "en.term.pile_capacity",
+        "en.term.settlement_amount",
+        "en.vague.measures",
+        "en.template.conclusion_start",
+        "en.inflated.valuable_insights",
+        "en.template.pave_way"
+      ],
+      "after_rule_ids": []
+    },
+    {
+      "id": "en-03",
+      "language": "en",
+      "before": {
+        "summary": {
+          "errors": 0,
+          "warnings": 11,
+          "infos": 2,
+          "total": 13,
+          "by_category": {
+            "content": 1,
+            "inflated": 2,
+            "structure": 1,
+            "template": 6,
+            "vague": 3
+          }
+        },
+        "metrics": {
+          "characters": 626,
+          "cjk_characters": 0,
+          "words": 109,
+          "sentences": 7,
+          "sentence_length_mean": 15.571,
+          "sentence_length_std": 6.925,
+          "sentence_length_cv": 0.445,
+          "long_sentence_count": 0,
+          "long_sentence_ratio": 0.0,
+          "paragraphs": 1,
+          "bullets": 0,
+          "bullet_ratio": 0.0,
+          "bold_lead_bullet_ratio": 0.0,
+          "em_dashes": 0,
+          "em_dashes_per_1000": 0.0,
+          "transitions": 4,
+          "transitions_per_1000": 36.697
+        },
+        "units": 109
+      },
+      "after": {
+        "summary": {
+          "errors": 0,
+          "warnings": 0,
+          "infos": 0,
+          "total": 0,
+          "by_category": {}
+        },
+        "metrics": {
+          "characters": 1235,
+          "cjk_characters": 0,
+          "words": 247,
+          "sentences": 17,
+          "sentence_length_mean": 14.529,
+          "sentence_length_std": 7.333,
+          "sentence_length_cv": 0.505,
+          "long_sentence_count": 0,
+          "long_sentence_ratio": 0.0,
+          "paragraphs": 5,
+          "bullets": 0,
+          "bullet_ratio": 0.0,
+          "bold_lead_bullet_ratio": 0.0,
+          "em_dashes": 0,
+          "em_dashes_per_1000": 0.0,
+          "transitions": 0,
+          "transitions_per_1000": 0.0
+        },
+        "units": 247
+      },
+      "before_rule_ids": [
+        "structure.transition_overload",
+        "content.no_quantitative_anchor",
+        "en.template.rapid_development",
+        "en.template.important_note",
+        "en.template.pivotal_role",
+        "en.vague.factors",
+        "en.vague.measures",
+        "en.vague.ensure",
+        "en.template.conclusion_start",
+        "en.inflated.valuable_insights",
+        "en.inflated.shed_light",
+        "en.template.pave_way",
+        "en.template.holistic"
+      ],
+      "after_rule_ids": []
+    },
+    {
+      "id": "en-04",
+      "language": "en",
+      "before": {
+        "summary": {
+          "errors": 0,
+          "warnings": 11,
+          "infos": 1,
+          "total": 12,
+          "by_category": {
+            "content": 1,
+            "inflated": 2,
+            "marketing": 1,
+            "structure": 1,
+            "template": 6,
+            "vague": 1
+          }
+        },
+        "metrics": {
+          "characters": 604,
+          "cjk_characters": 0,
+          "words": 97,
+          "sentences": 5,
+          "sentence_length_mean": 19.4,
+          "sentence_length_std": 1.356,
+          "sentence_length_cv": 0.07,
+          "long_sentence_count": 0,
+          "long_sentence_ratio": 0.0,
+          "paragraphs": 1,
+          "bullets": 0,
+          "bullet_ratio": 0.0,
+          "bold_lead_bullet_ratio": 0.0,
+          "em_dashes": 0,
+          "em_dashes_per_1000": 0.0,
+          "transitions": 1,
+          "transitions_per_1000": 10.309
+        },
+        "units": 97
+      },
+      "after": {
+        "summary": {
+          "errors": 0,
+          "warnings": 0,
+          "infos": 0,
+          "total": 0,
+          "by_category": {}
+        },
+        "metrics": {
+          "characters": 1158,
+          "cjk_characters": 0,
+          "words": 220,
+          "sentences": 9,
+          "sentence_length_mean": 24.444,
+          "sentence_length_std": 6.882,
+          "sentence_length_cv": 0.282,
+          "long_sentence_count": 0,
+          "long_sentence_ratio": 0.0,
+          "paragraphs": 3,
+          "bullets": 0,
+          "bullet_ratio": 0.0,
+          "bold_lead_bullet_ratio": 0.0,
+          "em_dashes": 0,
+          "em_dashes_per_1000": 0.0,
+          "transitions": 0,
+          "transitions_per_1000": 0.0
+        },
+        "units": 220
+      },
+      "before_rule_ids": [
+        "en.template.era",
+        "structure.transition_overload",
+        "content.no_quantitative_anchor",
+        "en.template.worth_noting",
+        "en.template.pivotal_role",
+        "en.vague.factors",
+        "en.inflated.delve",
+        "en.template.holistic",
+        "en.inflated.valuable_insights",
+        "en.template.conclusion_start",
+        "en.template.pave_way",
+        "en.marketing.hype_verbs"
+      ],
+      "after_rule_ids": []
+    }
+  ]
+}

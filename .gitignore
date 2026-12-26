@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build artifacts
+dist/
+build/
+
+# Local skill installs and editor or OS files
+.qoder/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini

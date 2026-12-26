@@ -1,0 +1,860 @@
+{
+  "version": "1.0.0",
+  "updated": "2026-12-26",
+  "description": "High-precision lexicon and structural thresholds for detecting AI-style boilerplate in Chinese and English civil-engineering prose. Findings are editorial prompts, not verdicts.",
+  "thresholds": {
+    "zh": {
+      "sentence_soft_max": 60,
+      "sentence_hard_max": 95,
+      "paragraph_soft_max": 320,
+      "min_sentences_for_variation": 8,
+      "sentence_cv_min": 0.22,
+      "bullet_ratio_max": 0.55,
+      "bold_lead_bullet_ratio_max": 0.5,
+      "em_dash_per_1000_max": 4.0,
+      "transition_per_1000_max": 5.0,
+      "long_sentence_ratio_max": 0.3,
+      "min_chars_for_anchor_check": 100,
+      "signpost_min_distinct": 3
+    },
+    "en": {
+      "sentence_soft_max": 32,
+      "sentence_hard_max": 45,
+      "paragraph_soft_max": 180,
+      "min_sentences_for_variation": 8,
+      "sentence_cv_min": 0.25,
+      "bullet_ratio_max": 0.55,
+      "bold_lead_bullet_ratio_max": 0.5,
+      "em_dash_per_1000_max": 5.0,
+      "transition_per_1000_max": 10.0,
+      "long_sentence_ratio_max": 0.3,
+      "min_words_for_anchor_check": 60,
+      "signpost_min_distinct": 3
+    }
+  },
+  "languages": {
+    "zh": {
+      "transitions": [
+        "综上所述",
+        "总而言之",
+        "由此可见",
+        "值得注意的是",
+        "需要指出的是",
+        "需要强调的是",
+        "首先",
+        "其次",
+        "再次",
+        "最后",
+        "此外",
+        "另外",
+        "与此同时",
+        "不仅如此",
+        "更重要的是",
+        "换言之",
+        "总的来说",
+        "一方面",
+        "另一方面",
+        "然而",
+        "因此"
+      ],
+      "signposts": ["首先", "其次", "再次", "最后", "其一", "其二", "其三"],
+      "literal_rules": [
+        {
+          "id": "zh.inflated.crucial",
+          "category": "inflated",
+          "severity": "warning",
+          "phrases": ["至关重要", "不可或缺", "举足轻重", "不可替代"],
+          "message": "Importance assertion without a mechanism or consequence.",
+          "suggestion": "State what fails, changes, or must be checked; delete the adjective."
+        },
+        {
+          "id": "zh.template.challenges",
+          "category": "template",
+          "severity": "warning",
+          "phrases": ["挑战与机遇并存", "机遇与挑战并存", "任重道远", "方兴未艾", "日新月异", "突飞猛进", "蓬勃发展", "如火如荼"],
+          "message": "Generic backdrop or growth cliché.",
+          "suggestion": "Replace with the specific load, defect, project event, or measured change."
+        },
+        {
+          "id": "zh.marketing.officialese",
+          "category": "marketing",
+          "severity": "warning",
+          "phrases": ["多措并举", "精准施策", "统筹推进", "协同发力", "提质增效", "降本增效", "全面发力", "强力推进", "高位推动"],
+          "message": "Officialese or campaign-style wording.",
+          "suggestion": "Name the action, the party responsible, and the object it acts on."
+        },
+        {
+          "id": "zh.marketing.buzz",
+          "category": "marketing",
+          "severity": "warning",
+          "phrases": ["赋能", "抓手", "新篇章", "新台阶", "新高度", "新格局", "新引擎", "新动能", "新优势", "快进键", "组合拳", "保驾护航", "行稳致远"],
+          "message": "Marketing or policy buzzword.",
+          "suggestion": "Use the plain technical action or write the specific outcome."
+        },
+        {
+          "id": "zh.template.noteworthy",
+          "category": "template",
+          "severity": "warning",
+          "phrases": ["值得注意的是", "需要指出的是", "需要强调的是", "特别值得关注的是"],
+          "message": "Signpost that announces importance instead of showing it.",
+          "suggestion": "Delete the phrase and start with the fact."
+        },
+        {
+          "id": "zh.template.summary",
+          "category": "template",
+          "severity": "warning",
+          "phrases": ["综上所述", "总而言之", "由此可见", "总的来说", "不难发现", "毋庸置疑", "显而易见", "众所周知", "不可否认"],
+          "message": "Formulaic summary or common-ground opener.",
+          "suggestion": "Delete the signpost; end on the strongest concrete finding or action."
+        },
+        {
+          "id": "zh.vague.wide_factors",
+          "category": "vague",
+          "severity": "warning",
+          "phrases": ["多种因素共同作用", "多种因素的综合作用", "受多种因素影响", "受多种因素制约", "诸多因素", "各方面因素", "多方面的原因"],
+          "message": "Unspecified plural cause.",
+          "suggestion": "Name the controlling factor, the evidence for it, and how it acted."
+        },
+        {
+          "id": "zh.vague.related_authority",
+          "category": "vague",
+          "severity": "info",
+          "phrases": ["相关部门", "有关单位", "有关人员", "相关部门和单位"],
+          "message": "Vague attribution to an unnamed party.",
+          "suggestion": "Name the responsible party, or delete if no single party is meant."
+        },
+        {
+          "id": "zh.term.slump",
+          "category": "terminology",
+          "severity": "error",
+          "phrases": ["塌落度"],
+          "message": "Incorrect term for concrete slump.",
+          "suggestion": "Write 坍落度."
+        },
+        {
+          "id": "zh.term.concrete_abbrev",
+          "category": "terminology",
+          "severity": "warning",
+          "phrases": ["砼"],
+          "message": "Non-standard shorthand in formal prose.",
+          "suggestion": "Write 混凝土 (or 钢筋混凝土 / 沥青混凝土 / 水泥混凝土)."
+        },
+        {
+          "id": "zh.term.rebar_concrete",
+          "category": "terminology",
+          "severity": "warning",
+          "phrases": ["钢筋砼"],
+          "message": "Non-standard shorthand in formal prose.",
+          "suggestion": "Write 钢筋混凝土."
+        },
+        {
+          "id": "zh.term.asphalt_concrete",
+          "category": "terminology",
+          "severity": "warning",
+          "phrases": ["沥青砼"],
+          "message": "Non-standard shorthand in formal prose.",
+          "suggestion": "Write 沥青混凝土."
+        },
+        {
+          "id": "zh.term.cement_concrete",
+          "category": "terminology",
+          "severity": "warning",
+          "phrases": ["水泥砼"],
+          "message": "Non-standard shorthand in formal prose.",
+          "suggestion": "Write 水泥混凝土."
+        },
+        {
+          "id": "zh.term.water_cement_ratio",
+          "category": "terminology",
+          "severity": "info",
+          "phrases": ["水灰比"],
+          "message": "Water-cement ratio may be the wrong parameter when mineral admixtures are used.",
+          "suggestion": "Use 水胶比 when fly ash, slag, or other supplementary cementitious materials are present."
+        },
+        {
+          "id": "zh.term.pile_capacity",
+          "category": "terminology",
+          "severity": "info",
+          "phrases": ["桩基承载力"],
+          "message": "Pile capacity claim without a limit-state qualifier.",
+          "suggestion": "Specify 单桩竖向抗压承载力特征值, 单桩水平承载力特征值, or 桩基竖向承载力特征值 as appropriate."
+        },
+        {
+          "id": "zh.term.foundation_capacity",
+          "category": "terminology",
+          "severity": "info",
+          "phrases": ["地基承载力"],
+          "message": "Check whether the characteristic value or ultimate value is meant.",
+          "suggestion": "For design, write 地基承载力特征值; reserve ultimate bearing capacity for the failure state."
+        },
+        {
+          "id": "zh.term.cutoff_curtain",
+          "category": "terminology",
+          "severity": "info",
+          "phrases": ["止水帷幕"],
+          "message": "Industry synonym; the formal design term in JGJ 120-2012 is 截水帷幕.",
+          "suggestion": "Use 截水帷幕 in formal design text, or keep the project's term if documents already define it."
+        },
+        {
+          "id": "zh.term.high_formwork",
+          "category": "terminology",
+          "severity": "warning",
+          "phrases": ["高支模"],
+          "message": "Site shorthand for a safety-critical temporary structure.",
+          "suggestion": "Write 高大模板支撑体系, and define it by the thresholds of the current regulations."
+        },
+        {
+          "id": "zh.term.standard_curing",
+          "category": "terminology",
+          "severity": "warning",
+          "phrases": ["标养"],
+          "message": "Site shorthand for standard curing.",
+          "suggestion": "Write 标准养护 (or 同条件养护 for matching site conditions)."
+        },
+        {
+          "id": "zh.term.same_curing",
+          "category": "terminology",
+          "severity": "warning",
+          "phrases": ["同养"],
+          "message": "Site shorthand for curing under the same conditions as the structure.",
+          "suggestion": "Write 同条件养护."
+        }
+      ],
+      "regex_rules": [
+        {
+          "id": "zh.template.era",
+          "category": "template",
+          "severity": "warning",
+          "regex": "(?:在当今|当下|当今)[^。！？\\n]{0,16}(?:时代|社会|世界|语境)",
+          "message": "Era-setting opener.",
+          "suggestion": "Start with the engineering problem, project, or decision at hand."
+        },
+        {
+          "id": "zh.template.rapid_development",
+          "category": "template",
+          "severity": "warning",
+          "regex": "随着[^。！？\\n]{0,36}(?:不断|快速|持续|深入|日益|飞速|迅猛)(?:发展|推进|提高|进步|增长|加快|变革|演进)",
+          "message": "Generic growth-clause opener.",
+          "suggestion": "Name the specific change and its engineering consequence."
+        },
+        {
+          "id": "zh.template.recent_years",
+          "category": "template",
+          "severity": "warning",
+          "regex": "近年来[，,\\s]*随着",
+          "message": "Templated 'in recent years, with...' opener.",
+          "suggestion": "Open with the specific trend, project, or finding."
+        },
+        {
+          "id": "zh.template.background",
+          "category": "template",
+          "severity": "warning",
+          "regex": "在[^。！？\\n]{0,24}(?:大背景|新形势|新时代|新常态|高质量发展|双碳目标|现代化建设)[^。！？\\n]{0,6}下",
+          "message": "Policy-era backdrop clause.",
+          "suggestion": "State the condition that changes the design, construction, or assessment."
+        },
+        {
+          "id": "zh.template.value",
+          "category": "template",
+          "severity": "warning",
+          "regex": "(?:具有|有着)[^。！？\\n]{0,12}(?:重要|深远|重大|突出)(?:的)?(?:理论|现实|工程|实践|学术|应用)?(?:意义|价值)",
+          "message": "Generic significance claim.",
+          "suggestion": "State who can use the result and for what decision."
+        },
+        {
+          "id": "zh.template.support",
+          "category": "template",
+          "severity": "warning",
+          "regex": "为[^。！？\\n]{0,36}提供(?:了)?(?:强有力|有力|坚实|重要|可靠|科学)(?:的)?(?:支撑|保障|基础|依据|借鉴|参考|遵循)",
+          "message": "Generic 'provides support' formula.",
+          "suggestion": "Say what was supplied (test data, method, criterion) and to whom."
+        },
+        {
+          "id": "zh.template.foundation",
+          "category": "template",
+          "severity": "warning",
+          "regex": "奠定(?:了)?(?:坚实|良好|重要|可靠)(?:的)?(?:理论|实践|技术|方法|工程)?基础",
+          "message": "Generic 'lays a foundation' formula.",
+          "suggestion": "Replace with the concrete result that later work relies on."
+        },
+        {
+          "id": "zh.template.momentum",
+          "category": "template",
+          "severity": "warning",
+          "regex": "注入(?:了)?(?:强劲|新的|源源不断|蓬勃|强大)?(?:动力|动能|活力)",
+          "message": "Generic momentum formula.",
+          "suggestion": "Replace with the technical change or delete."
+        },
+        {
+          "id": "zh.template.new_path",
+          "category": "template",
+          "severity": "info",
+          "regex": "(?:提供|开辟|探索)(?:了)?(?:全新的?|新的?)?(?:思路|路径|视角|范式)",
+          "message": "Novelty framing without a named method.",
+          "suggestion": "Name the method or mechanism and what it replaces."
+        },
+        {
+          "id": "zh.template.outlook",
+          "category": "template",
+          "severity": "warning",
+          "regex": "(?:具有|展现出|呈现出?|拥有)[^。！？\\n]{0,16}(?:广阔|巨大|良好|光明|喜人)(?:的)?(?:应用|发展|工程|市场|推广)?前景",
+          "message": "Stock outlook phrase.",
+          "suggestion": "State the next technical step or the condition for wider use."
+        },
+        {
+          "id": "zh.template.play_role",
+          "category": "template",
+          "severity": "warning",
+          "regex": "(?:扮演|发挥)(?:着)?(?:重要|关键|至关重要|不可替代|积极)(?:的)?(?:角色|作用)",
+          "message": "Generic role or contribution formula.",
+          "suggestion": "State what the element does, under which condition, and how failure would show."
+        },
+        {
+          "id": "zh.template.negative_parallel",
+          "category": "template",
+          "severity": "warning",
+          "regex": "(?:不是|并非|不再是)[^。！？\\n]{1,36}而是",
+          "message": "Antithetical 'not A but B' construction.",
+          "suggestion": "Drop the negation and state B directly."
+        },
+        {
+          "id": "zh.template.not_only",
+          "category": "template",
+          "severity": "info",
+          "regex": "不仅[^。！？\\n]{1,40}(?:而且|还|更)[^。！？\\n]{1,30}",
+          "message": "Correlative 'not only... but also' cadence.",
+          "suggestion": "Keep only if both clauses add distinct technical information; otherwise split them."
+        },
+        {
+          "id": "zh.inflated.unquantified",
+          "category": "inflated",
+          "severity": "info",
+          "regex": "(?:显著|极大|大幅|全面|有效)(?:提高|提升|增强|改善|降低|减少|促进|保障|解决)",
+          "message": "Unquantified boost verb.",
+          "suggestion": "Keep only with a measured magnitude or mechanism; otherwise state the actual change."
+        },
+        {
+          "id": "zh.inflated.empty_effect",
+          "category": "inflated",
+          "severity": "warning",
+          "regex": "(?:全面|有效|显著|切实|极大|大幅)(?:提升|提高|改善|保障|解决|增强|降低|减少)",
+          "message": "Outcome claimed without a value or test condition.",
+          "suggestion": "Replace with the measured result, or say what mechanism produces the effect."
+        },
+        {
+          "id": "zh.vague.measures",
+          "category": "vague",
+          "severity": "warning",
+          "regex": "(?:采取|落实|制定|出台)(?:切实)?(?:有效|有力)?(?:的)?(?:措施|对策|办法|举措)",
+          "message": "Unnamed measures.",
+          "suggestion": "Name the action: its object, sequence, and control value."
+        },
+        {
+          "id": "zh.vague.management",
+          "category": "vague",
+          "severity": "warning",
+          "regex": "(?:加强|强化|完善|健全|提高|提升|做好)(?:思想)?(?:组织|领导|管理|监督|宣传|教育|认识|意识|机制|制度|责任|工作|保障|水平)",
+          "message": "Management abstraction instead of an action.",
+          "suggestion": "Name who does what, how often, and how compliance is checked."
+        },
+        {
+          "id": "zh.vague.comply",
+          "category": "vague",
+          "severity": "warning",
+          "regex": "严格(?:按照|按|执行|遵守|依据)[^。！？\\n]{0,16}(?:相关|有关|现行)?(?:规范|标准|规定|要求|文件)(?:执行|施工|设计|要求|进行)?",
+          "message": "Compliance claim without a standard, clause, or check.",
+          "suggestion": "Cite the standard or clause and state the acceptance criterion or inspection step."
+        },
+        {
+          "id": "zh.vague.ensure",
+          "category": "vague",
+          "severity": "info",
+          "regex": "(?:确保|保证)[^。！？\\n]{0,10}(?:施工安全|工程质量|结构安全|安全稳定|质量安全|工程安全)",
+          "message": "Safety or quality assurance stated without a check.",
+          "suggestion": "State the check, threshold, or control that makes it true."
+        },
+        {
+          "id": "zh.vague.monitor_advice",
+          "category": "vague",
+          "severity": "warning",
+          "regex": "建议[^。！？\\n]{0,16}(?:加强|做好|强化)[^。！？\\n]{0,12}(?:监测|监测工作|巡查|管理|管控)",
+          "message": "Generic 'strengthen monitoring' recommendation.",
+          "suggestion": "Specify the object, points, frequency, threshold, and response."
+        },
+        {
+          "id": "zh.vague.hedge",
+          "category": "hedging",
+          "severity": "info",
+          "regex": "在一定程度上|在某种程度上|从某种意义上(?:说|讲|来看)",
+          "message": "Soft hedge that blurs the conclusion.",
+          "suggestion": "State the claim and its condition directly."
+        },
+        {
+          "id": "zh.vague.scope",
+          "category": "hedging",
+          "severity": "info",
+          "regex": "(?:从|在)[^。！？\\n]{1,10}(?:角度|层面|维度)(?:来看|出发|而言|来说)?",
+          "message": "Scope frame rather than a direct statement.",
+          "suggestion": "Keep only when the boundary matters; otherwise state the claim."
+        },
+        {
+          "id": "zh.term.concrete_grade",
+          "category": "terminology",
+          "severity": "warning",
+          "regex": "(?:混凝土|水泥|砂浆)标号",
+          "message": "Obsolete term for strength grade or mix designation.",
+          "suggestion": "Write 强度等级 (for concrete) or the specific material property."
+        },
+        {
+          "id": "zh.term.cement_stabilized",
+          "category": "terminology",
+          "severity": "warning",
+          "regex": "水稳(?!性)(?:层|碎石|基层)?",
+          "message": "Site shorthand for cement-stabilized material.",
+          "suggestion": "Write 水泥稳定碎石 (or the actual stabilized material) in formal text."
+        },
+        {
+          "id": "zh.term.low_strain",
+          "category": "terminology",
+          "severity": "warning",
+          "regex": "低应变(?!法)",
+          "message": "Shorthand for the pile integrity test method.",
+          "suggestion": "Write 低应变法."
+        },
+        {
+          "id": "zh.term.standard_penetration",
+          "category": "terminology",
+          "severity": "warning",
+          "regex": "标贯(?:试验)?",
+          "message": "Shorthand for the in-situ test.",
+          "suggestion": "Write 标准贯入试验."
+        },
+        {
+          "id": "zh.term.static_cpt",
+          "category": "terminology",
+          "severity": "warning",
+          "regex": "静探(?:试验)?",
+          "message": "Shorthand for the in-situ test.",
+          "suggestion": "Write 静力触探试验."
+        },
+        {
+          "id": "zh.term.sonic",
+          "category": "terminology",
+          "severity": "warning",
+          "regex": "声测(?!管|法)",
+          "message": "Shorthand for the cross-hole sonic logging method.",
+          "suggestion": "Write 声波透射法 (声测管 is the correct term for the access tubes)."
+        }
+      ]
+    },
+    "en": {
+      "transitions": [
+        "however",
+        "moreover",
+        "furthermore",
+        "in addition",
+        "additionally",
+        "therefore",
+        "thus",
+        "consequently",
+        "notably",
+        "importantly",
+        "in conclusion",
+        "overall",
+        "specifically",
+        "meanwhile",
+        "subsequently",
+        "nevertheless",
+        "nonetheless",
+        "on the other hand",
+        "in contrast",
+        "as a result",
+        "for instance",
+        "for example"
+      ],
+      "signposts": ["first", "firstly", "second", "secondly", "third", "thirdly", "finally", "lastly"],
+      "literal_rules": [
+        {
+          "id": "en.template.worth_noting",
+          "category": "template",
+          "severity": "warning",
+          "flags": "i",
+          "phrases": ["it is worth noting", "it should be noted that"],
+          "message": "Signpost that announces importance instead of showing it.",
+          "suggestion": "Delete the phrase and start with the fact."
+        },
+        {
+          "id": "en.inflated.testament",
+          "category": "inflated",
+          "severity": "warning",
+          "flags": "i",
+          "phrases": ["a testament to"],
+          "message": "Stock praise phrase.",
+          "suggestion": "State what the object demonstrates and how."
+        },
+        {
+          "id": "en.template.realm",
+          "category": "template",
+          "severity": "warning",
+          "flags": "i",
+          "phrases": ["in the realm of", "the realm of"],
+          "message": "Grand framing phrase.",
+          "suggestion": "Use the direct field or object name."
+        },
+        {
+          "id": "en.inflated.tapestry",
+          "category": "inflated",
+          "severity": "warning",
+          "flags": "i",
+          "phrases": ["tapestry"],
+          "message": "Ornamental metaphor.",
+          "suggestion": "Delete and name the interacting factors."
+        },
+        {
+          "id": "en.template.more_than_just",
+          "category": "template",
+          "severity": "warning",
+          "flags": "i",
+          "phrases": ["more than just"],
+          "message": "Elevating contrast formula.",
+          "suggestion": "State the specific function or result directly."
+        },
+        {
+          "id": "en.inflated.valuable_insights",
+          "category": "inflated",
+          "severity": "warning",
+          "flags": "i",
+          "phrases": ["valuable insights", "valuable insight"],
+          "message": "Generic claim of insight.",
+          "suggestion": "State the finding."
+        },
+        {
+          "id": "en.vague.important_phrase",
+          "category": "inflated",
+          "severity": "warning",
+          "flags": "i",
+          "phrases": ["needless to say", "it goes without saying", "of paramount importance"],
+          "message": "Inflated or redundant importance phrase.",
+          "suggestion": "Delete and state the consequence."
+        },
+        {
+          "id": "en.template.in_summary",
+          "category": "template",
+          "severity": "info",
+          "flags": "i",
+          "phrases": ["in summary"],
+          "message": "Formulaic summary transition.",
+          "suggestion": "Keep only if the genre expects it; otherwise end on the strongest finding."
+        },
+        {
+          "id": "en.term.water_cement_ratio",
+          "category": "terminology",
+          "severity": "info",
+          "flags": "i",
+          "phrases": ["water-cement ratio"],
+          "message": "Check whether a water-binder ratio is meant.",
+          "suggestion": "Use water-binder ratio when fly ash, slag, silica fume, or other SCMs are present."
+        },
+        {
+          "id": "en.term.settlement_amount",
+          "category": "terminology",
+          "severity": "info",
+          "flags": "i",
+          "phrases": ["settlement amount"],
+          "message": "Redundant term for settlement.",
+          "suggestion": "Write settlement, and specify the component or location if needed."
+        }
+      ],
+      "regex_rules": [
+        {
+          "id": "en.template.era",
+          "category": "template",
+          "severity": "warning",
+          "flags": "i",
+          "regex": "in today's (?:rapidly )?(?:evolving|changing|fast-paced|modern|digital) (?:world|landscape|era|age|society)",
+          "message": "Era-setting opener.",
+          "suggestion": "Start with the engineering problem, project, or decision at hand."
+        },
+        {
+          "id": "en.template.rapid_development",
+          "category": "template",
+          "severity": "warning",
+          "flags": "i",
+          "regex": "with the rapid (?:development|growth|advancement|expansion) of",
+          "message": "Generic growth-clause opener.",
+          "suggestion": "Name the specific change and its engineering consequence."
+        },
+        {
+          "id": "en.template.recent_attention",
+          "category": "template",
+          "severity": "warning",
+          "flags": "i",
+          "regex": "in recent years,[^.\\n]{0,50}has (?:attracted|gained|received) (?:increasing|widespread|significant|considerable) attention",
+          "message": "Templated 'has attracted increasing attention' opener.",
+          "suggestion": "Name the specific trend, project, or unresolved problem."
+        },
+        {
+          "id": "en.template.important_note",
+          "category": "template",
+          "severity": "warning",
+          "flags": "i",
+          "regex": "it is (?:important|crucial|essential|vital) to (?:note|recognize|understand|emphasize|highlight)(?: that)?",
+          "message": "Signpost that announces importance.",
+          "suggestion": "Delete the phrase and start with the fact."
+        },
+        {
+          "id": "en.template.pivotal_role",
+          "category": "template",
+          "severity": "warning",
+          "flags": "i",
+          "regex": "plays? a (?:crucial|pivotal|vital|key|significant) role in",
+          "message": "Generic role formula.",
+          "suggestion": "State what the element does, under which condition, and how failure would show."
+        },
+        {
+          "id": "en.inflated.delve",
+          "category": "inflated",
+          "severity": "warning",
+          "flags": "i",
+          "regex": "delve(?:s|d|ing)?",
+          "message": "Overused academic verb.",
+          "suggestion": "Use investigate, examine, review, or the specific action."
+        },
+        {
+          "id": "en.template.navigate_complexities",
+          "category": "template",
+          "severity": "warning",
+          "flags": "i",
+          "regex": "navigat(?:e|es|ing) the (?:complexities|challenges|landscape|intricacies|nuances)",
+          "message": "Generic complexity framing.",
+          "suggestion": "Name the constraint or interaction being handled."
+        },
+        {
+          "id": "en.inflated.underscore",
+          "category": "inflated",
+          "severity": "warning",
+          "flags": "i",
+          "regex": "underscor(?:es?|ed|ing) (?:the )?(?:importance|need|role|value)",
+          "message": "Generic emphasis verb.",
+          "suggestion": "State the consequence directly."
+        },
+        {
+          "id": "en.inflated.foster",
+          "category": "inflated",
+          "severity": "warning",
+          "flags": "i",
+          "regex": "foster(?:s|ed|ing)? (?:innovation|collaboration|synerg(?:y|ies)|a culture of|an environment)",
+          "message": "Abstract benefit verb.",
+          "suggestion": "State the practice or mechanism and its effect."
+        },
+        {
+          "id": "en.inflated.leverage",
+          "category": "inflated",
+          "severity": "warning",
+          "flags": "i",
+          "regex": "leverage(?:s|d|ing)? the (?:power|potential|benefits|advantages) of",
+          "message": "Management-speak verb.",
+          "suggestion": "Use use, apply, or combine, and name the method."
+        },
+        {
+          "id": "en.inflated.unlock",
+          "category": "inflated",
+          "severity": "warning",
+          "flags": "i",
+          "regex": "unlock(?:s|ed|ing)? the (?:potential|power|value) of",
+          "message": "Marketing-style verb.",
+          "suggestion": "State what becomes possible and under what conditions."
+        },
+        {
+          "id": "en.marketing.hype",
+          "category": "marketing",
+          "severity": "warning",
+          "flags": "i",
+          "regex": "cutting-edge|state-of-the-art|paradigm shift|game[- ]changer",
+          "message": "Promotional descriptor.",
+          "suggestion": "State the measured advantage or the method's actual novelty."
+        },
+        {
+          "id": "en.marketing.hype_verbs",
+          "category": "marketing",
+          "severity": "warning",
+          "flags": "i",
+          "regex": "revolutioniz(?:e|es|ed|ing)|transformative",
+          "message": "Promotional claim of transformation.",
+          "suggestion": "State what changed, by how much, and compared with what."
+        },
+        {
+          "id": "en.template.holistic",
+          "category": "template",
+          "severity": "warning",
+          "flags": "i",
+          "regex": "holistic approach|multifaceted (?:challenges|approach|nature)|comprehensive framework",
+          "message": "Broad framework phrasing without specifics.",
+          "suggestion": "Name the components and how they interact."
+        },
+        {
+          "id": "en.template.pave_way",
+          "category": "template",
+          "severity": "warning",
+          "flags": "i",
+          "regex": "pav(?:e|es|ed|ing) the way for|lay(?:s|ing)? the groundwork for",
+          "message": "Generic enabling formula.",
+          "suggestion": "State the concrete result that enables the next step."
+        },
+        {
+          "id": "en.inflated.shed_light",
+          "category": "inflated",
+          "severity": "warning",
+          "flags": "i",
+          "regex": "shed(?:s|ding)? light on|bridg(?:e|es|ed|ing) the gap between",
+          "message": "Generic contribution formula.",
+          "suggestion": "State the finding or what was compared."
+        },
+        {
+          "id": "en.template.not_only",
+          "category": "template",
+          "severity": "info",
+          "flags": "i",
+          "regex": "not only[^.\\n]{1,60}\\bbut also\\b",
+          "message": "Correlative 'not only... but also' cadence.",
+          "suggestion": "Keep only if both clauses add distinct technical information; otherwise split them."
+        },
+        {
+          "id": "en.template.negation_contrast",
+          "category": "template",
+          "severity": "info",
+          "flags": "i",
+          "regex": "(?:is|are|was|were|does|do|did) not[^.\\n]{1,40},? but (?:rather )?",
+          "message": "Antithetical 'not A but B' construction.",
+          "suggestion": "Keep only when the contrast is factually necessary; otherwise state B directly."
+        },
+        {
+          "id": "en.template.conclusion_start",
+          "category": "template",
+          "severity": "warning",
+          "flags": "i",
+          "regex": "(?:^|[.!?]\\s+)(?:in conclusion|to sum up|all in all)\\b",
+          "message": "Formulaic closing transition.",
+          "suggestion": "Delete it and end on the strongest finding or action."
+        },
+        {
+          "id": "en.vague.factors",
+          "category": "vague",
+          "severity": "warning",
+          "flags": "i",
+          "regex": "\\b(?:various|multiple|many|several|a combination of|a myriad of) factors\\b",
+          "message": "Unspecified plural cause.",
+          "suggestion": "Name the controlling factor, the evidence for it, and how it acted."
+        },
+        {
+          "id": "en.vague.measures",
+          "category": "vague",
+          "severity": "warning",
+          "flags": "i",
+          "regex": "\\b(?:effective|appropriate|necessary|active|reasonable|corresponding) measures\\b",
+          "message": "Unnamed measures.",
+          "suggestion": "Name the action: its object, sequence, and control value."
+        },
+        {
+          "id": "en.vague.comply",
+          "category": "vague",
+          "severity": "warning",
+          "flags": "i",
+          "regex": "\\b(?:(?:strictly\\s+)?(?:comply|complies|complied|complying|adhere|adheres|adhered|adhering)\\s+with|in\\s+(?:strict\\s+)?compliance\\s+with)\\s+(?:all\\s+)?(?:relevant\\s+|applicable\\s+)?(?:codes|standards|regulations|requirements|specifications)\\b",
+          "message": "Compliance claim without a standard, clause, or check.",
+          "suggestion": "Cite the standard or clause and state the acceptance criterion or inspection step."
+        },
+        {
+          "id": "en.vague.ensure",
+          "category": "vague",
+          "severity": "info",
+          "flags": "i",
+          "regex": "\\b(?:ensure|guarantee)(?:s|d|ing)? (?:structural |engineering |construction |long-term )?(?:safety|reliability|quality|durability|stability)\\b",
+          "message": "Safety or quality assurance stated without a check.",
+          "suggestion": "State the check, threshold, or control that makes it true."
+        },
+        {
+          "id": "en.inflated.unquantified",
+          "category": "inflated",
+          "severity": "info",
+          "flags": "i",
+          "regex": "\\b(?:significantly|dramatically|substantially|considerably) (?:improved|increased|reduced|decreased|enhanced|lower|higher)\\b",
+          "message": "Unquantified comparison.",
+          "suggestion": "Attach the measured magnitude and test condition, or state the direction plainly."
+        },
+        {
+          "id": "en.marketing.empower",
+          "category": "marketing",
+          "severity": "info",
+          "flags": "i",
+          "regex": "\\bempower(?:s|ed|ing)?\\b",
+          "message": "Management-speak verb.",
+          "suggestion": "Use allows, lets, or enables, and name the actor and action."
+        },
+        {
+          "id": "en.marketing.seamless",
+          "category": "marketing",
+          "severity": "info",
+          "flags": "i",
+          "regex": "\\bseamless(?:ly)?\\b",
+          "message": "Promotional descriptor.",
+          "suggestion": "Describe what connects to what, or delete."
+        },
+        {
+          "id": "en.marketing.hyperbole",
+          "category": "marketing",
+          "severity": "warning",
+          "flags": "i",
+          "regex": "\\b(?:world-class|best-in-class|unprecedented|unparalleled)\\b",
+          "message": "Hyperbolic descriptor.",
+          "suggestion": "Replace with the comparison or measured performance."
+        },
+        {
+          "id": "en.vague.relevant_parties",
+          "category": "vague",
+          "severity": "info",
+          "flags": "i",
+          "regex": "\\brelevant (?:departments|authorities|stakeholders|parties)\\b",
+          "message": "Vague attribution to an unnamed party.",
+          "suggestion": "Name the responsible party, or delete if no single party is meant."
+        },
+        {
+          "id": "en.term.foundation_pit",
+          "category": "terminology",
+          "severity": "warning",
+          "flags": "i",
+          "regex": "\\bfoundation pits?\\b",
+          "message": "Non-idiomatic term in English geotechnical writing.",
+          "suggestion": "Write excavation, deep excavation, or basements excavation as appropriate."
+        },
+        {
+          "id": "en.term.formwork",
+          "category": "terminology",
+          "severity": "warning",
+          "flags": "i",
+          "regex": "\\b(?:concrete|building|slab|wall|column) templates?\\b",
+          "message": "Mistranslated false friend for formwork.",
+          "suggestion": "Write formwork (or falsework for the supporting structure)."
+        },
+        {
+          "id": "en.term.concrete_pouring",
+          "category": "terminology",
+          "severity": "info",
+          "flags": "i",
+          "regex": "\\b(?:concrete pouring|pour(?:ing)? (?:the )?concrete)\\b",
+          "message": "Informal verb for concrete placement.",
+          "suggestion": "Use concrete placing or concrete placement in formal reports (pouring is acceptable on site)."
+        },
+        {
+          "id": "en.term.pile_capacity",
+          "category": "terminology",
+          "severity": "info",
+          "flags": "i",
+          "regex": "\\b(?:pile foundation bearing capacity|bearing capacity of (?:the )?pile foundations?)\\b",
+          "message": "Pile capacity claim without a limit-state qualifier.",
+          "suggestion": "Specify single-pile axial compressive resistance, uplift resistance, or another limit state, and say whether it is characteristic or design resistance."
+        }
+      ]
+    }
+  }
+}
